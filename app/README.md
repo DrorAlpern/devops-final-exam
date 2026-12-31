@@ -27,8 +27,8 @@ The health endpoint only checks the web process.
 
 The Dockerfile installs dependencies in its first stage and copies them into
 a smaller runtime stage. Gunicorn serves port 5001 as a non-root user. The
-runtime uses the pinned Python 3.12 Alpine image and a fixed `libuuid` package
-version required by the security scan. Boto3 clients are reused within each
+runtime uses a pinned Python 3.12 / Alpine 3.24 image, with fixed package
+versions for the OS security updates. Boto3 clients are reused within each
 worker to avoid rebuilding their service models on every request.
 
 Run `bash ci/check.sh test` from the root for application tests.
