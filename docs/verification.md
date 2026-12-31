@@ -23,10 +23,11 @@ state or private files. Terraform created 12 emulated resources, all four
 inventory sections were populated, HTTP returned 200, and a second plan showed
 no changes. The kind deployment and Helm upgrade/rollback also passed.
 
-[Jenkins build 7](evidence/jenkins-review.json) passed after the scope review:
+[Jenkins build 8](evidence/jenkins-review.json) passed on 31 December 2026 after the runtime security update:
 19 Python tests, ten mocked Terraform tests, and 15 valid Kubernetes resources.
 The pipeline also built, scanned, smoke-tested, and published image
-`6896b8875466`. The configured scans reported no findings.
+`9c01c7f9fea8`. The configured scans reported no findings. The published image was then tested
+in kind, including inventory, a Helm upgrade to two replicas, and rollback.
 See [the evidence folder](evidence/README.md) for runtime results.
 
 ## Not executed
