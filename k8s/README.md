@@ -1,6 +1,6 @@
 # Kubernetes deployment
 
-These manifests run the published `6896b8875466` image in the
+These manifests run the published `9c01c7f9fea8` image in the
 `devops-monitor` namespace. The image is built for Linux amd64. Confirm that
 the cluster has compatible nodes before deployment.
 

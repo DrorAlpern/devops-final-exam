@@ -1,9 +1,9 @@
 {
-  "number": 7,
+  "number": 8,
   "building": false,
   "result": "SUCCESS",
-  "timestamp": 1790538553185,
-  "duration": 93668,
+  "timestamp": 1798709007839,
+  "duration": 112937,
   "stages": [
     {
       "name": "Clone Repository",
@@ -59,11 +59,11 @@
     }
   ],
   "source_commits": [
-    "6896b887546673d47e0d3433fad69402280d2319"
+    "9c01c7f9fea834d796935aa734f0075ae1998d87"
   ],
   "environment": "Local Ubuntu Jenkins controller and Docker agent",
-  "image": "droralpern/flask-aws-monitor:6896b8875466",
-  "image_digest": "sha256:9e23a5f1dac4fa483b49c24a6b654b8ea60da24cfe6903cd29f79c01ba735f0e",
+  "image": "droralpern/flask-aws-monitor:9c01c7f9fea8",
+  "image_digest": "sha256:769665804dffeed572291d4564bf40ac1f9f6eca3c1dbfa36e183d31c3fe641e",
   "verification": {
     "python_tests": 19,
     "mocked_terraform_tests": 10,
