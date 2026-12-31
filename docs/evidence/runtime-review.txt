@@ -1,10 +1,10 @@
-Local runtime check — 2026-09-27 20:02 UTC
-AWS resource records are simulated by Moto. The application containers run in Docker/kind.
+Runtime verification — 2026-12-31 09:30 UTC
+AWS resources are Moto API records. The application runs in the local kind cluster.
 
-$ bash lab/run.sh up
+$ bash lab/kind.sh up
 Apply complete! Resources: 12 added, 0 changed, 0 destroyed.
 {
-  "timestamp": "2026-09-27T19:54:07.950833+00:00",
+  "timestamp": "2026-12-31T09:29:53.191328+00:00",
   "environment": "Moto AWS API emulation",
   "counts": {
     "instances": 1,
@@ -15,34 +15,42 @@ Apply complete! Resources: 12 added, 0 changed, 0 destroyed.
   "health": 200,
   "inventory": 200
 }
-Published host port: HTTP 200
 
-$ bash lab/run.sh plan
-No changes. Your infrastructure matches the configuration.
-
-$ bash lab/kind.sh up && bash lab/kind.sh verify
-Repeat run after the initial 12-resource Terraform apply:
-Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+$ bash lab/kind.sh verify
 Inventory, Helm scale-up, and rollback passed.
+{
+  "timestamp": "2026-12-31T09:30:05.040143+00:00",
+  "environment": "Moto AWS API emulation",
+  "counts": {
+    "instances": 1,
+    "vpcs": 1,
+    "images": 1,
+    "load_balancers": 1
+  },
+  "health": 200,
+  "inventory": 200
+}
 
 $ kubectl -n devops-submission get pods,svc
 NAME                                READY   STATUS      RESTARTS   AGE
-pod/monitor-696599787d-w8cc7        1/1     Running     0          2m58s
-pod/monitor-helm-7b9c675456-z5f78   1/1     Running     0          2m38s
-pod/moto-6c84d6c7d8-z2lw6           1/1     Running     0          7m14s
-pod/terraform-local-wbkrv           0/1     Completed   0          3m11s
+pod/monitor-5c9646cf85-gslp8        1/1     Running     0          52s
+pod/monitor-helm-59b8c9959c-ndpff   1/1     Running     0          26s
+pod/moto-6c84d6c7d8-z95gx           1/1     Running     0          3m53s
+pod/terraform-local-p57ll           0/1     Completed   0          3m10s
 
 NAME                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
-service/monitor        ClusterIP   10.96.214.216   <none>        5001/TCP   4m17s
-service/monitor-helm   ClusterIP   10.96.203.206   <none>        5001/TCP   2m38s
-service/moto           ClusterIP   10.96.54.67     <none>        5000/TCP   7m14s
+service/monitor        ClusterIP   10.96.157.88    <none>        5001/TCP   52s
+service/monitor-helm   ClusterIP   10.96.214.167   <none>        5001/TCP   26s
+service/moto           ClusterIP   10.96.162.63    <none>        5000/TCP   3m53s
 
 $ helm -n devops-submission history monitor-helm
 REVISION	UPDATED                 	STATUS    	CHART                  	APP VERSION	DESCRIPTION     
-1       	Sun Sep 27 23:00:00 2026	superseded	flask-aws-monitor-0.1.0	0.1.0      	Install complete
-2       	Sun Sep 27 23:00:06 2026	superseded	flask-aws-monitor-0.1.0	0.1.0      	Upgrade complete
-3       	Sun Sep 27 23:00:11 2026	deployed  	flask-aws-monitor-0.1.0	0.1.0      	Rollback to 1
+1       	Thu Dec 31 11:29:53 2026	superseded	flask-aws-monitor-0.1.0	0.1.0      	Install complete
+2       	Thu Dec 31 11:29:58 2026	superseded	flask-aws-monitor-0.1.0	0.1.0      	Upgrade complete
+3       	Thu Dec 31 11:30:03 2026	deployed  	flask-aws-monitor-0.1.0	0.1.0      	Rollback to 1
 
-Registry image on both application Deployments:
-droralpern/flask-aws-monitor:6896b8875466
-sha256:9e23a5f1dac4fa483b49c24a6b654b8ea60da24cfe6903cd29f79c01ba735f0e
+Verified registry image:
+droralpern/flask-aws-monitor:9c01c7f9fea8
+sha256:769665804dffeed572291d4564bf40ac1f9f6eca3c1dbfa36e183d31c3fe641e
+monitor-5c9646cf85-gslp8: docker.io/droralpern/flask-aws-monitor@sha256:769665804dffeed572291d4564bf40ac1f9f6eca3c1dbfa36e183d31c3fe641e
+monitor-helm-59b8c9959c-ndpff: docker.io/droralpern/flask-aws-monitor@sha256:769665804dffeed572291d4564bf40ac1f9f6eca3c1dbfa36e183d31c3fe641e
